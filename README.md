@@ -75,8 +75,8 @@ omarchy plugin remove io.github.clarkesp.listen-to-me-man
 rm -r ~/.local/share/listen-to-me-man
 ```
 
-The second line deletes the models. If nothing else uses whisper.cpp, remove it
-with `sudo pacman -Rns whisper-cpp`.
+The second line deletes the models. whisper.cpp stays installed, since other
+programs may use it.
 
 ## What it changes on your system
 
