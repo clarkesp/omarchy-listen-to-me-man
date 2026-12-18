@@ -10,7 +10,8 @@ opens a pop-up that turns speech into text to copy.
 ## Rules
 
 1. **The microphone is on only between two clicks.** `dictate.sh` drops the
-   recording when its stdin closes, so it cannot outlive the bar.
+   recording when its stdin closes, so it cannot outlive the bar. Locking the
+   session cancels the recording too.
 2. **Nothing leaves the computer.** The only network use is `dictate.sh setup`,
    which the user runs, and it checks what it downloaded.
 3. **Nothing spoken is kept.** Recordings go to the runtime directory (memory)

@@ -82,7 +82,8 @@ programs may use it.
 
 It writes no settings. The only files it keeps are the two models.
 
-- The microphone is on only while the pop-up says it is listening.
+- The microphone is on only while the pop-up says it is listening. Locking the
+  session stops it and throws that recording away.
 - The recording is kept in memory and deleted as soon as it is text. The text is
   only in memory too, until you clear it or the Omarchy shell restarts.
 - Your clipboard changes only when you copy.

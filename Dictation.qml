@@ -7,6 +7,8 @@ import Quickshell.Io
 Item {
   id: root
   property string script: ""
+  property bool locked: false
+  onLockedChanged: if (locked) cancel()
   // idle, starting, recording, transcribing or failed
   property string phase: "idle"
   property string problem: ""
@@ -23,7 +25,7 @@ Item {
 
   function toggle() {
     if (root.listening) worker.write("stop\n")
-    else if (!worker.running) {
+    else if (!worker.running && !root.locked) {
       root.seconds = 0
       root.phase = "starting"
       worker.running = true

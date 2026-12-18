@@ -22,22 +22,28 @@ speech_model=$models/ggml-base.en.bin
 voice_model=$models/ggml-silero-v5.1.2.bin
 
 # Downloads to a temporary name, and keeps the file only if it is the one expected.
+# curl gives up as soon as more than the expected bytes arrive, when the download
+# stalls for 30 seconds, or after 30 minutes.
 fetch() {
-  local file=$1 sum=$2 url=$3
+  local file=$1 bytes=$2 sum=$3 url=$4
   [[ -f $file ]] && return
   echo "Downloading ${file##*/}"
-  curl -fL --proto '=https' --proto-redir '=https' --progress-bar -o "$file.part" "$url" &&
+  curl -fL --proto '=https' --proto-redir '=https' --max-filesize "$bytes" \
+    --connect-timeout 30 --speed-limit 1024 --speed-time 30 --max-time 1800 \
+    --progress-bar -o "$file.part" "$url" &&
     sha256sum --check --quiet <<<"$sum  $file.part" && mv -- "$file.part" "$file" && return
-  rm -f -- "$file.part"
   echo "Could not download ${file##*/}" >&2
   exit 1
 }
 
 if [[ ${1:-} == setup ]]; then
   mkdir -p -- "$models" || exit 1
-  fetch "$speech_model" a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002 \
+  # However setup ends, no partial download stays behind.
+  trap 'rm -f -- "$speech_model.part" "$voice_model.part"' EXIT
+  trap 'exit 1' TERM INT HUP
+  fetch "$speech_model" 147964211 a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002 \
     https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
-  fetch "$voice_model" 29940d98d42b91fbd05ce489f3ecf7c72f0a42f027e4875919a28fb4c04ea2cf \
+  fetch "$voice_model" 885098 29940d98d42b91fbd05ce489f3ecf7c72f0a42f027e4875919a28fb4c04ea2cf \
     https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v5.1.2.bin
   echo "Listen to Me Man is ready."
   exit 0

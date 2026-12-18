@@ -20,6 +20,8 @@ BarWidget {
   readonly property var speech: dictation
   readonly property var texts: strings
   property bool speechOpen: false
+  // Locking the session throws the recording away, and none starts behind the lock.
+  readonly property bool sessionLocked: bar ? bar.sessionLocked === true : false
 
   function openSpeech() {
     if (dictation.phase === "failed") dictation.phase = "idle"
@@ -32,6 +34,7 @@ BarWidget {
 
   Dictation {
     id: dictation
+    locked: root.sessionLocked
     script: decodeURIComponent(String(Qt.resolvedUrl("dictate.sh")).replace(/^file:\/\//, ""))
   }
 
