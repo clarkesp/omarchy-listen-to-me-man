@@ -1,0 +1,16 @@
+{
+  "tooltip": "Fale e copie o texto",
+  "idle": "Clique no microfone e fale",
+  "more": "Clique no microfone para falar mais, ou copie o texto",
+  "starting": "Ligando o microfone…",
+  "recording": "Ouvindo %1 · clique para parar",
+  "transcribing": "Escrevendo…",
+  "empty": "Suas palavras aparecem aqui",
+  "clear": "Limpar",
+  "copy": "Copiar",
+  "copied": "Copiado. Cole com Ctrl+V",
+  "error.missing": "O microfone precisa do whisper.cpp e dos modelos dele. O README explica como instalar.",
+  "error.microphone": "Não foi possível abrir o microfone.",
+  "error.silence": "Nenhuma fala ouvida. Tente de novo.",
+  "error.failed": "Não funcionou. Tente de novo."
+}

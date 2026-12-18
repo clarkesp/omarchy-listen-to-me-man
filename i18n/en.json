@@ -1,0 +1,16 @@
+{
+  "tooltip": "Speak, and copy the text",
+  "idle": "Click the microphone and talk",
+  "more": "Click the microphone to say more, or copy the text",
+  "starting": "Turning the microphone on…",
+  "recording": "Listening %1 · click to stop",
+  "transcribing": "Writing it down…",
+  "empty": "Your words appear here",
+  "clear": "Clear",
+  "copy": "Copy",
+  "copied": "Copied. Paste it with Ctrl+V",
+  "error.missing": "The microphone needs whisper.cpp and its models. The README says how to add them.",
+  "error.microphone": "The microphone could not be opened.",
+  "error.silence": "No speech heard. Try again.",
+  "error.failed": "That did not work. Try again."
+}

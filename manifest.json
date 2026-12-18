@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.clarkesp.listen-to-me-man",
+  "name": "Listen to Me Man",
+  "version": "1.0.0",
+  "author": "clarkesp",
+  "license": "MIT",
+  "description": "A microphone for the bar: talk, see your words in a pop-up, fix them, and copy them. Free and offline, with whisper.cpp.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Listen to Me Man",
+    "description": "Turns what you say into text to copy.",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
